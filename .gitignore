@@ -1,0 +1,36 @@
+## Visual Studio Temp Files
+.vs/
+[Bb]in/
+[Obj]/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+
+## NuGet Packages
+*.nupkg
+packages/
+!packages/repository.config
+
+## Rider / JetBrains
+.idea/
+*.sln.DotSettings.user
+
+## Publish output
+*.[Pp]ublish.xml
+*.azurePubxml
+bin/Debug/net*/publish/
+bin/Release/net*/publish/
+
+## Windows Image caches
+Thumbs.db
+ehthumbs.db
+
+.vscode/
