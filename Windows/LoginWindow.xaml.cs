@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using WPF_Learn.Data;
 using WPF_Learn.Repositories;
 
 namespace WPF_Learn.Windows
@@ -9,11 +10,14 @@ namespace WPF_Learn.Windows
     public partial class LoginWindow : Window
     {
         private readonly UserRepository _userRepository;
+        private readonly AppDbContext _dbContext;
 
-        public LoginWindow()
+        public LoginWindow(AppDbContext dbContext)
         {
             InitializeComponent();
-            _userRepository = new UserRepository();
+
+            _dbContext = dbContext;
+            _userRepository = new UserRepository(_dbContext);
         }
 
         private void LoginButton_Click(object sender, RoutedEventArgs e)

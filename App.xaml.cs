@@ -1,6 +1,7 @@
-﻿using System.Configuration;
-using System.Data;
-using System.Windows;
+﻿using System.Windows;
+using WPF_Learn.Data;
+using WPF_Learn.Windows;
+using Microsoft.EntityFrameworkCore;
 
 namespace WPF_Learn
 {
@@ -9,6 +10,16 @@ namespace WPF_Learn
     /// </summary>
     public partial class App : Application
     {
+        private readonly AppDbContext _dbContext = new AppDbContext();
+
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            base.OnStartup(e);
+            _dbContext.Database.Migrate();
+
+            MainWindow window = new MainWindow(_dbContext);
+            window.Show();
+        }
     }
 
 }

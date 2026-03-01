@@ -1,6 +1,7 @@
 ﻿using System.Windows;
-using WPF_Learn.Repositories;
+using WPF_Learn.Data;
 using WPF_Learn.Models;
+using WPF_Learn.Repositories;
 
 namespace WPF_Learn.Windows
 {
@@ -10,11 +11,14 @@ namespace WPF_Learn.Windows
     public partial class RegisterWindow : Window
     {
         private readonly UserRepository _userRepository;
+        private readonly AppDbContext _dbContext;
 
-        public RegisterWindow()
+        public RegisterWindow(AppDbContext dbContext)
         {
             InitializeComponent();
-            _userRepository = new UserRepository();
+
+            _dbContext = dbContext;
+            _userRepository = new UserRepository(_dbContext);
         }
 
         private void RegisterButton_Click(object sender, RoutedEventArgs e)

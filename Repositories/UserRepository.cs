@@ -8,13 +8,12 @@ namespace WPF_Learn.Repositories
     {
         private readonly AppDbContext _appDbContext;
 
-        public UserRepository()
+        public UserRepository(AppDbContext dbContext)
         {
-            _appDbContext = new AppDbContext();
-            _appDbContext.Database.Migrate();
+            _appDbContext = dbContext;
         }
 
-        public User FindUserByEmail(string email)
+        public User? FindUserByEmail(string email)
         {
             return _appDbContext.Users.FirstOrDefault(u => u.Email == email);
         }

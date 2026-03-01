@@ -3,7 +3,7 @@ using WPF_Learn.Models;
 
 namespace WPF_Learn.Data
 {
-    internal class AppDbContext : DbContext
+    public class AppDbContext : DbContext
     {
         public DbSet<User> Users { get; set; }
 
